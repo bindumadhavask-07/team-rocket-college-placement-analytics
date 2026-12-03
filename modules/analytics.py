@@ -1,20 +1,14 @@
 import pandas as pd
 import numpy as np
-
-
 def calculate_average_cgpa(df):
     if df.empty or df["cgpa"].dropna().empty:
         return 0.0
     return float(np.mean(df["cgpa"].dropna()))
-
-
 def placement_percentage(df):
     if df.empty:
         return 0.0
     placed = (df["placement_status"] == "Placed").sum()
     return float((placed / len(df)) * 100)
-
-
 def department_statistics(df):
     if df.empty:
         return pd.DataFrame(columns=["department", "total_students", "placed_students", "placement_percentage"])
@@ -24,8 +18,6 @@ def department_statistics(df):
     ).reset_index()
     result["placement_percentage"] = result["placed_students"] / result["total_students"] * 100
     return result
-
-
 def company_statistics(df):
     """Count known company names among placed students; ignore blank/unknown names."""
     placed = df[df["placement_status"] == "Placed"].copy()
