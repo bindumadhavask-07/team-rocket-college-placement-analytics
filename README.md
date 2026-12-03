@@ -44,3 +44,4 @@ streamlit run app.py
 
 Smart College Placement Analytics System
 SIC Mini Project
+# team-rocket-college-placement-analytics
