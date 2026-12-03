@@ -42,23 +42,19 @@ def binary_search_by_usn(sorted_students, target_usn):
 
 st.title("Search for a Student")
 
-# Read the CSV file. Keep USNs as text so they are not treated as numbers.
 try:
     df = pd.read_csv("students.csv", dtype={"usn": str})
 except FileNotFoundError:
     st.error("Could not find students.csv. Put it in the same folder as this program.")
     st.stop()
 
-# Check that the CSV has the columns needed for searching.
 if("name" not in df.columns or "usn" not in df.columns):
     st.error("The CSV must contain columns named 'name' and 'usn'.")
     st.stop()
 
-# Convert the CSV rows into dictionaries and sort them by USN.
 students = df.to_dict("records")
 students_sorted = insertion_sort_by_usn(students)
 
-# Let the user enter the USN to search for.
 chosen_usn = st.text_input("Enter the student's USN")
 
 if st.button("Search"):
