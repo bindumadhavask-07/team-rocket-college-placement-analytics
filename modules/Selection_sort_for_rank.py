@@ -16,7 +16,6 @@ def selection_sort_by_cgpa(students):
 
     return ranked_students
 
-# Use the DataFrame already loaded from students.csv
 students = df.to_dict("records")
 ranked_students = selection_sort_by_cgpa(students)
 
